@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Week4_Setup.sql" />
+  </Folder>
   <Project Path="Week3_Prototype/Week3_Prototype.csproj" />
 </Solution>

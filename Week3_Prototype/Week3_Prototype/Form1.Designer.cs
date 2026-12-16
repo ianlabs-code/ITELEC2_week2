@@ -39,12 +39,18 @@
             btnRemove = new Button();
             lblStatus = new Label();
             label1 = new Label();
+            txtCourse = new TextBox();
+            txtYearLevel = new TextBox();
+            lblCourse = new Label();
+            lblYearLevel = new Label();
+            btnUpdate = new Button();
+            btnRefresh = new Button();
             SuspendLayout();
             // 
             // lblName
             // 
             lblName.AutoSize = true;
-            lblName.Location = new Point(181, 69);
+            lblName.Location = new Point(71, 66);
             lblName.Name = "lblName";
             lblName.Size = new Size(86, 15);
             lblName.TabIndex = 0;
@@ -53,15 +59,17 @@
             // 
             // txtName
             // 
-            txtName.Location = new Point(331, 74);
+            txtName.ForeColor = Color.DimGray;
+            txtName.Location = new Point(175, 63);
             txtName.Name = "txtName";
-            txtName.Size = new Size(196, 23);
+            txtName.Size = new Size(509, 23);
             txtName.TabIndex = 0;
+            txtName.Text = "Enter full name";
             // 
             // lblAge
             // 
             lblAge.AutoSize = true;
-            lblAge.Location = new Point(181, 120);
+            lblAge.Location = new Point(71, 109);
             lblAge.Name = "lblAge";
             lblAge.Size = new Size(31, 15);
             lblAge.TabIndex = 1;
@@ -70,7 +78,7 @@
             // lblGpa
             // 
             lblGpa.AutoSize = true;
-            lblGpa.Location = new Point(181, 173);
+            lblGpa.Location = new Point(71, 163);
             lblGpa.Name = "lblGpa";
             lblGpa.Size = new Size(32, 15);
             lblGpa.TabIndex = 2;
@@ -78,21 +86,27 @@
             // 
             // txtAge
             // 
-            txtAge.Location = new Point(331, 120);
+            txtAge.ForeColor = Color.DimGray;
+            txtAge.Location = new Point(175, 106);
             txtAge.Name = "txtAge";
-            txtAge.Size = new Size(100, 23);
+            txtAge.Size = new Size(201, 23);
             txtAge.TabIndex = 1;
+            txtAge.Text = "Enter age";
+            txtAge.TextChanged += txtAge_TextChanged;
             // 
             // txtGpa
             // 
-            txtGpa.Location = new Point(331, 170);
+            txtGpa.ForeColor = Color.DimGray;
+            txtGpa.Location = new Point(175, 160);
             txtGpa.Name = "txtGpa";
-            txtGpa.Size = new Size(100, 23);
+            txtGpa.Size = new Size(201, 23);
             txtGpa.TabIndex = 2;
+            txtGpa.Text = "Enter GPA";
+            txtGpa.TextChanged += txtGpa_TextChanged;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(278, 227);
+            btnAdd.Location = new Point(203, 221);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(75, 23);
             btnAdd.TabIndex = 3;
@@ -103,16 +117,16 @@
             // lstQueue
             // 
             lstQueue.FormattingEnabled = true;
-            lstQueue.Location = new Point(181, 275);
+            lstQueue.Location = new Point(175, 291);
             lstQueue.Name = "lstQueue";
-            lstQueue.Size = new Size(346, 109);
+            lstQueue.Size = new Size(357, 109);
             lstQueue.TabIndex = 4;
             // 
             // btnRemove
             // 
-            btnRemove.Location = new Point(572, 346);
+            btnRemove.Location = new Point(440, 221);
             btnRemove.Name = "btnRemove";
-            btnRemove.Size = new Size(135, 23);
+            btnRemove.Size = new Size(119, 23);
             btnRemove.TabIndex = 5;
             btnRemove.Text = "Remove Selected";
             btnRemove.UseVisualStyleBackColor = true;
@@ -121,7 +135,7 @@
             // lblStatus
             // 
             lblStatus.AutoSize = true;
-            lblStatus.Location = new Point(181, 407);
+            lblStatus.Location = new Point(574, 365);
             lblStatus.Name = "lblStatus";
             lblStatus.Size = new Size(80, 15);
             lblStatus.TabIndex = 6;
@@ -136,11 +150,73 @@
             label1.TabIndex = 7;
             label1.Text = "STUDENT MANAGER";
             // 
+            // txtCourse
+            // 
+            txtCourse.ForeColor = Color.DimGray;
+            txtCourse.Location = new Point(483, 101);
+            txtCourse.Name = "txtCourse";
+            txtCourse.Size = new Size(201, 23);
+            txtCourse.TabIndex = 8;
+            txtCourse.Text = "Enter course";
+            txtCourse.TextChanged += txtCourse_TextChanged;
+            // 
+            // txtYearLevel
+            // 
+            txtYearLevel.ForeColor = Color.DimGray;
+            txtYearLevel.Location = new Point(483, 158);
+            txtYearLevel.Name = "txtYearLevel";
+            txtYearLevel.Size = new Size(201, 23);
+            txtYearLevel.TabIndex = 9;
+            txtYearLevel.Text = "Enter year level";
+            // 
+            // lblCourse
+            // 
+            lblCourse.AutoSize = true;
+            lblCourse.Location = new Point(421, 107);
+            lblCourse.Name = "lblCourse";
+            lblCourse.Size = new Size(47, 15);
+            lblCourse.TabIndex = 10;
+            lblCourse.Text = "Course:";
+            lblCourse.Click += label2_Click;
+            // 
+            // lblYearLevel
+            // 
+            lblYearLevel.AutoSize = true;
+            lblYearLevel.Location = new Point(421, 163);
+            lblYearLevel.Name = "lblYearLevel";
+            lblYearLevel.Size = new Size(47, 15);
+            lblYearLevel.TabIndex = 11;
+            lblYearLevel.Text = "Yr level:";
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.Location = new Point(301, 221);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(117, 23);
+            btnUpdate.TabIndex = 12;
+            btnUpdate.Text = "Update Student";
+            btnUpdate.UseVisualStyleBackColor = true;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.Location = new Point(580, 221);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(75, 23);
+            btnRefresh.TabIndex = 13;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnRefresh);
+            Controls.Add(btnUpdate);
+            Controls.Add(lblYearLevel);
+            Controls.Add(lblCourse);
+            Controls.Add(txtYearLevel);
+            Controls.Add(txtCourse);
             Controls.Add(label1);
             Controls.Add(lblStatus);
             Controls.Add(btnRemove);
@@ -173,5 +249,11 @@
         private Button btnRemove;
         private Label lblStatus;
         private Label label1;
+        private TextBox txtCourse;
+        private TextBox txtYearLevel;
+        private Label lblCourse;
+        private Label lblYearLevel;
+        private Button btnUpdate;
+        private Button btnRefresh;
     }
 }

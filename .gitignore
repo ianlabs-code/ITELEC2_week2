@@ -1,0 +1,7 @@
+bin/
+obj/
+Week3_Prototype/bin/
+Week3_Prototype/obj/
+.vs/
+*.user
+*.suo

@@ -1,46 +1,26 @@
-﻿
-namespace Week3_Prototype;
+﻿namespace Week3_Prototype;
 
 public class Student
 {
-    public string Name { get; }
-    public int Age { get; }
-    public double GPA { get; private set; }
+    public int StudentId { get; set; }
+    public string FullName { get; set; } = string.Empty;
+    public string Course { get; set; } = string.Empty;
+    public int YearLevel { get; set; }
 
-    public Student(string name, int age, double gpa)
+    public Student()
     {
-        if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Name is required.");
-
-        if (age <= 0)
-            throw new ArgumentException("Age must be greater than 0.");
-
-        if (gpa < 0.0 || gpa > 4.0)
-            throw new ArgumentException(
-                "GPA must be between 0.0 and 4.0.");
-
-        Name = name;
-        Age = age;
-        GPA = gpa;
     }
 
-    public bool UpdateGPA(double newGPA)
+    public Student(int studentId, string fullName, string course, int yearLevel)
     {
-        if (newGPA < 0.0 || newGPA > 4.0)
-            return false;
-
-        GPA = newGPA;
-        return true;
-    }
-
-    public void DisplayInfo()
-    {
-        Console.WriteLine(
-            $"{Name}, {Age}, {GPA:F2}");
+        StudentId = studentId;
+        FullName = fullName;
+        Course = course;
+        YearLevel = yearLevel;
     }
 
     public override string ToString()
     {
-        return $"{Name} | Age: {Age} | GPA: {GPA:F2}";
+        return $"{FullName} ({Course} - Year {YearLevel})";
     }
 }
